@@ -1,0 +1,5 @@
+class Shipping {
+    public void ship() {
+        System.out.println("Pedido enviado!");
+    }
+}

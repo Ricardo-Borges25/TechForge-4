@@ -1,0 +1,37 @@
+abstract class TaskManager {
+  abstract addTask(task: string): void;
+  abstract listTasks(): string[];
+}
+
+interface Task {
+  description: string;
+  type: 'project' | 'daily';
+}
+
+class Project extends TaskManager {
+  private tasks: Task[] = [];
+
+  addTask(task: string): void {
+    if (!this.tasks.some(t => t.description === task && t.type === 'project')) {
+      this.tasks.push({ description: task, type: 'project' });
+    }
+  }
+
+  listTasks(): string[] {
+    return this.tasks.map(t => t.description);
+  }
+}
+
+class DailyTasks extends TaskManager {
+  private tasks: Task[] = [];
+
+  addTask(task: string): void {
+    if (!this.tasks.some(t => t.description === task && t.type === 'daily')) {
+      this.tasks.push({ description: task, type: 'daily' });
+    }
+  }
+
+  listTasks(): string[] {
+    return this.tasks.map(t => t.description);
+  }
+}

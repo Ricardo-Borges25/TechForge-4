@@ -1,0 +1,27 @@
+class Order {
+    private List<String> items = new ArrayList<>();
+    private double totalPrice = 0;
+    private boolean paymentStatus = false;
+    private String shippingStatus = "Pendente";
+
+    public void addItem(String item, double price) {
+        items.add(item);
+        totalPrice += price;
+    }
+
+    public void processPayment() {
+        if (totalPrice > 0) {
+            paymentStatus = true;
+            System.out.println("Pagamento realizado.");
+        }
+    }
+
+    public void shipOrder() {
+        if (paymentStatus) {
+            shippingStatus = "Enviado";
+            System.out.println("Pedido enviado.");
+        } else {
+            System.out.println("Pagamento não realizado.");
+        }
+    }
+}

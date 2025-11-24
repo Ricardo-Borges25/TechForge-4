@@ -1,0 +1,11 @@
+export class Agenda {
+    compromissos: string[] = [];
+
+    adicionarCompromisso(comp: string) {
+        this.compromissos.push(comp);
+    }
+
+    listarCompromissos(): string[] {
+        return this.compromissos;
+    }
+}

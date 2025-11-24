@@ -1,0 +1,12 @@
+class EmailSender {
+    public void sendEmail(String email, String message) {
+
+        // validação dentro da mesma classe
+        if (!email.contains("@")) {
+            System.out.println("Email inválido");
+            return;
+        }
+
+        System.out.println("Email enviado para " + email);
+    }
+}

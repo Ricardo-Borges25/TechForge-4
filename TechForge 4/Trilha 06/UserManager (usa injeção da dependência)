@@ -1,0 +1,12 @@
+class UserManager {
+    private EmailNotification notification;
+
+    public UserManager(EmailNotification notification) {
+        this.notification = notification;
+    }
+
+    public void createUser(String name, String email) {
+        System.out.println("Usuário criado: " + name);
+        notification.send(email, "Bem-vindo " + name + "!");
+    }
+}

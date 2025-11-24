@@ -1,0 +1,13 @@
+class Cart {
+    private List<String> items = new ArrayList<>();
+    private double total = 0;
+
+    public void addItem(String item, double price) {
+        items.add(item);
+        total += price;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+}

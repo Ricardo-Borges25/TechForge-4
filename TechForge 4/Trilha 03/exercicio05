@@ -1,0 +1,41 @@
+abstract class Funcionario {
+  constructor(private nome: string, private salario: number) {}
+
+  getNome(): string {
+    return this.nome;
+  }
+
+  getSalario(): number {
+    return this.salario;
+  }
+
+  abstract calcularBonus(): number;
+}
+
+class Gerente extends Funcionario {
+  calcularBonus(): number {
+    return this.getSalario() * 0.10;
+  }
+}
+
+class Operario extends Funcionario {
+  calcularBonus(): number {
+    return this.getSalario() * 0.05;
+  }
+}
+
+function calcularSalarioComBonus(funcionarios: Funcionario[]): void {
+  funcionarios.forEach((func) => {
+    const bonus = func.calcularBonus();
+    const salarioFinal = func.getSalario() + bonus;
+    console.log(
+      `Funcionário: ${func.getNome()}, Salário: ${func.getSalario()}, Bônus: ${bonus}, Salário Final: ${salarioFinal}`
+    );
+  });
+}
+
+// Testando
+const f1 = new Gerente("Alice", 10000);
+const f2 = new Operario("Bob", 5000);
+
+calcularSalarioComBonus([f1, f2]);

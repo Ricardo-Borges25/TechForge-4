@@ -1,0 +1,48 @@
+class Animal {
+  private energia: number;
+
+  constructor(energiaInicial: number) {
+    this.energia = energiaInicial;
+  }
+
+  comer(quantidade: number): void {
+    this.energia += quantidade;
+    console.log(`${this.constructor.name} comeu e ganhou energia: +${quantidade}`);
+  }
+
+  protected gastarEnergia(quantidade: number): void {
+    this.energia -= quantidade;
+    if (this.energia < 0) this.energia = 0;
+  }
+
+  statusEnergia(): void {
+    console.log(`${this.constructor.name} tem energia: ${this.energia}`);
+  }
+}
+
+class Leao extends Animal {
+  caçar(): void {
+    console.log("Leão caçando... gasta energia");
+    this.gastarEnergia(20);
+    console.log("Leão terminou a caçada e comeu para recuperar energia");
+    this.comer(30);
+  }
+}
+
+class Passaro extends Animal {
+  alimentar(): void {
+    console.log("Pássaro se alimentando...");
+    this.comer(10);
+  }
+}
+
+// Testando
+const leao = new Leao(50);
+leao.statusEnergia();
+leao.caçar();
+leao.statusEnergia();
+
+const passaro = new Passaro(20);
+passaro.statusEnergia();
+passaro.alimentar();
+passaro.statusEnergia();

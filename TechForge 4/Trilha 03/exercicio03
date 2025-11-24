@@ -1,0 +1,39 @@
+abstract class Pagamento {
+  abstract processar(): void;
+}
+
+class PagamentoCartao extends Pagamento {
+  constructor(public numeroCartao: string) {
+    super();
+  }
+
+  processar(): void {
+    // exemplo simplificado de validação
+    if (this.numeroCartao.length === 16) {
+      console.log("Pagamento via cartão processado para número:", this.numeroCartao);
+    } else {
+      console.log("Número de cartão inválido:", this.numeroCartao);
+    }
+  }
+}
+
+class PagamentoBoleto extends Pagamento {
+  constructor(public codigoBoleto: string) {
+    super();
+  }
+
+  processar(): void {
+    console.log("Boleto gerado com código:", this.codigoBoleto);
+  }
+}
+
+function processarPagamento(pagamento: Pagamento): void {
+  pagamento.processar();
+}
+
+// Testando
+const pag1 = new PagamentoCartao("1234567812345678");
+const pag2 = new PagamentoBoleto("23790000000000000000000000000000000000000000");
+
+processarPagamento(pag1);
+processarPagamento(pag2);

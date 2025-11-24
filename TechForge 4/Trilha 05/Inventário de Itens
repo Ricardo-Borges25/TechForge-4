@@ -1,0 +1,46 @@
+abstract class Inventory {
+  abstract addItem(item: string, quantity: number): void;
+  abstract removeItem(item: string): void;
+  abstract getInventory(): Record<string, number>;
+}
+
+class WarehouseInventory extends Inventory {
+  private inventory: Record<string, number> = {};
+
+  addItem(item: string, quantity: number): void {
+    if (quantity <= 0) return;
+    if (this.inventory[item]) {
+      this.inventory[item] += quantity;
+    } else {
+      this.inventory[item] = quantity;
+    }
+  }
+
+  removeItem(item: string): void {
+    delete this.inventory[item];
+  }
+
+  getInventory(): Record<string, number> {
+    return { ...this.inventory };
+  }
+}
+
+class StoreInventory extends Inventory {
+  private inventory: Record<string, number> = {};
+  private maxQuantityPerItem = 10;
+
+  addItem(item: string, quantity: number): void {
+    if (quantity <= 0) return;
+    const currentQty = this.inventory[item] || 0;
+    const newQty = currentQty + quantity;
+    this.inventory[item] = newQty > this.maxQuantityPerItem ? this.maxQuantityPerItem : newQty;
+  }
+
+  removeItem(item: string): void {
+    delete this.inventory[item];
+  }
+
+  getInventory(): Record<string, number> {
+    return { ...this.inventory };
+  }
+}

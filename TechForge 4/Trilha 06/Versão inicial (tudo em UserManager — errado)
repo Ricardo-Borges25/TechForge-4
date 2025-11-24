@@ -1,0 +1,8 @@
+class UserManager {
+    public void createUser(String name, String email) {
+        System.out.println("Usuário criado: " + name);
+
+        // lógica de notificação dentro da mesma classe
+        System.out.println("Enviando email para " + email);
+    }
+}

@@ -1,0 +1,16 @@
+interface ProdutoLoja {
+  codigo: number;
+  nome: string;
+}
+
+class Loja {
+  produtos: ProdutoLoja[] = [];
+
+  adicionarProduto(produto: ProdutoLoja) {
+    this.produtos.push(produto);
+  }
+
+  buscarProdutoPorCodigo(codigo: number): ProdutoLoja | undefined {
+    return this.produtos.find(produto => produto.codigo === codigo);
+  }
+}

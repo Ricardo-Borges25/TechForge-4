@@ -1,0 +1,17 @@
+class Order {
+    private Cart cart;
+    private Payment payment;
+    private Shipping shipping;
+
+    public Order(Cart cart, Payment payment, Shipping shipping) {
+        this.cart = cart;
+        this.payment = payment;
+        this.shipping = shipping;
+    }
+
+    public void checkout() {
+        if (payment.process(cart.getTotal())) {
+            shipping.ship();
+        }
+    }
+}

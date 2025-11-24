@@ -1,0 +1,15 @@
+class EmailSender {
+    private ContactValidator validator;
+
+    public EmailSender(ContactValidator validator) {
+        this.validator = validator;
+    }
+
+    public void sendEmail(String email, String message) {
+        if (!validator.isValidEmail(email)) {
+            System.out.println("Email inválido.");
+            return;
+        }
+        System.out.println("Email enviado para: " + email);
+    }
+}
